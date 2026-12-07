@@ -80,7 +80,7 @@ export function getMainHelpKeyboard(
       )
       .style(active == "admin" ? "primary" : undefined);
   }
-  keyboard.url("GitHub Repo", "https://github.com/binamralamsal/WordSeek");
+  keyboard.url("GitHub Repo", "https://github.com/anmoldeep182012-ai/WordSeek-Bot");
   keyboard.row().url("📢 Updates", UPDATES_CHANNEL);
   keyboard.url("💓 Donate", DONATION_LINK).success();
   keyboard.url("💬 Discussion", DISCUSSION_GROUP);
@@ -102,7 +102,7 @@ function exampleButton(state: LetterState, letter: string): string {
 export function getHowToPlayMessage() {
   const timezoneLabel = getTimezoneLabel();
 
-  return `<h3>How to Play WordSeek</h3>
+  return `<h3>How to Play Infinity WordSeek</h3>
 <blockquote>
 <ol>
 <li>Start a game using /new, /new4, /new5, or /new6</li>
@@ -140,7 +140,7 @@ export function getHowToPlayMessage() {
 <tr><td>/new4 /new5 /new6</td><td>Start a game with that length</td></tr>
 <tr><td>/end</td><td>End current game (voting or admin only)</td></tr>
 <tr><td>/help</td><td>Show this help menu</td></tr>
-<tr><td>/daily</td><td>Play Daily WordSeek (private chat only)</td></tr>
+<tr><td>/daily</td><td>Play Daily Infinity (private chat only)</td></tr>
 <tr><td>/pausedaily</td><td>Pause Daily mode and go back to normal games</td></tr>
 </table>
 
@@ -152,10 +152,10 @@ export function getHowToPlayMessage() {
 <li>You only get 6 guesses per daily puzzle</li>
 <li>A new puzzle unlocks every day at 06:00 in <code>${timezoneLabel}</code></li>
 <li>You build a streak by solving the daily puzzle without failing</li>
-<li>You cannot play normal WordSeek and Daily at the same time:
+<li>You cannot play normal Infinity WordSeek and Daily at the same time:
 <ul>
 <li>If a normal game is running, end it before using /daily</li>
-<li>If Daily is active, use /pausedaily to play normal WordSeek again</li>
+<li>If Daily is active, use /pausedaily to play normal Infinity WordSeek again</li>
 </ul>
 </li>
 </ul>
