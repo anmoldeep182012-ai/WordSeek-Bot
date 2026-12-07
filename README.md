@@ -1,152 +1,117 @@
-# WordSeek
-<img width="1173" alt="Group 40 5" src="https://github.com/user-attachments/assets/bf444d36-2eea-4ad5-83e7-4a99acda2bfe" />
+# Infinity WordSeek
+
+Infinity WordSeek is a Telegram word-guessing game for private chats and groups. Start a round, uncover the hidden word through letter feedback, compete with friends, and track your results on leaderboards.
 
 ## Features
-- Play the Wordle-inspired word guessing game in private chats or group chats.
-- Supports multiplayer gameplay in groups, with admin tools for game management.
-- Keep track of scores with group and global leaderboards.
-- Commands to view personal scores and leaderboard rankings filtered by time (today, week, month, etc.).
-- Flexible game settings: customizable limits for attempts and group admin permissions.
 
-## How to Play
-1. **Start a game**: Use the `/new` command in a group or private chat.
-2. **Guess the word**: Players try to guess a random 5-letter word.
-3. **Hints after each guess**:
-   - 🟩 - Correct letter in the right spot.
-   - 🟨 - Correct letter in the wrong spot.
-   - 🟥 - Letter not in the word.
-4. The game ends when:
-   - The word is correctly guessed, or
-   - Maximum number of guesses (30) is reached.
-5. The first person to guess the word correctly wins!
+- Private-chat and group gameplay
+- Multiplayer group games
+- Four-, five-, and six-letter game modes
+- Daily word puzzle and streak tracking
+- Letter feedback after every guess
+- Group and global leaderboards
+- Personal score history with time and word-length filters
+- Group game controls and authorized game managers
+- Forum-topic restrictions and topic recreation options
+- Owner tools for moderation, broadcasts, and usage statistics
 
-## Commands
-- **/new** - Start a new game.
-- **/end** - End the current game (admins only in group chats).
-- **/help** - Get help with commands and game rules.
-- **/leaderboard** - View leaderboards for the group or globally. Example:
-  ```
-  /leaderboard global week
-  ```
-- **/score** - View your score. Example:
-  ```
-  /score group all
-  /score @username group
-  ```
-- **/stats** - View bot usage stats (admin users only).
+## Gameplay
 
-## Installation & Setup
+1. Start a game with `/new` or choose a word length with `/new4`, `/new5`, or `/new6`.
+2. Submit a valid word guess.
+3. Read the letter feedback:
+   - Green: correct letter in the correct position.
+   - Neutral: correct letter in a different position.
+   - Red: the letter is not in the target word.
+4. The first player to guess correctly wins a group round. The game also ends when its configured attempt limit is reached.
 
-### Requirements
-- Bun.js Runtime (or Node.js)
-- Telegram Bot Token (create one via [BotFather](https://core.telegram.org/bots#botfather))
+## Main commands
+
+| Command | Description |
+| --- | --- |
+| `/start` | Open Infinity WordSeek |
+| `/help` | Open the rules and command guide |
+| `/new` | Start the default word-length game |
+| `/new4`, `/new5`, `/new6` | Start a game with a chosen word length |
+| `/end` | End the active game when permitted |
+| `/daily` | Play the daily puzzle in a private chat |
+| `/pausedaily` | Leave daily mode and return to normal games |
+| `/leaderboard` | View group or global rankings |
+| `/score` | View personal or another player's scores |
+| `/stats` | View bot statistics (authorized users) |
+
+Additional group-management and owner commands are documented inside `/help`. Command availability may depend on chat type and permissions.
+
+## Technology
+
+- TypeScript
+- Bun
+- [grammY](https://grammy.dev/)
+- PostgreSQL
+- Kysely
+- Redis and BullMQ
+- Zod
+
+## Requirements
+
+- Bun runtime
+- Telegram bot token from [BotFather](https://core.telegram.org/bots#botfather)
 - PostgreSQL database
-- Redis server (for caching and session management)
+- Redis server
 
-### Steps
-1. **Clone the repository**:
+## Setup
+
+1. Clone this repository:
+
    ```bash
-   git clone https://github.com/binamralamsal/WordSeek
-   cd WordSeek
+   git clone https://github.com/anmoldeep182012-ai/WordSeek-Bot.git
+   cd WordSeek-Bot
    ```
 
-2. **Install dependencies**:
+2. Install dependencies:
+
    ```bash
    bun install
    ```
 
-3. **Configure environment variables**:
-   Create a `.env` file in the root directory with the following variables:
+3. Create a `.env` file using `.env.example` as the reference. At minimum, configure:
+
    ```env
    BOT_TOKEN=your-telegram-bot-token
-   DATABASE_URL=your-postgresql-database-url
+   DATABASE_URL=your-postgresql-connection-string
    NODE_ENV=development
    REDIS_URI=redis://127.0.0.1:6379
    ```
 
-4. **Set up the database**:
-   Run the database migrations to set up the required tables:
+4. Apply the database migrations using the repository's migration workflow:
+
    ```bash
    bun run db:migrate latest
    ```
 
-5. **Start the bot**:
-   - **Development mode** (with hot reload):
-     ```bash
-     bun run dev
-     ```
-   - **Production mode**:
-     ```bash
-     bun run start
-     ```
+5. Start the bot:
 
-### Additional Database Commands
-- **Create new migrations** (after schema changes):
-  ```bash
-  bun run db:migrate make migration-name
-  ```
-
-## Environment Variables
-
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `BOT_TOKEN` | Your Telegram bot token from BotFather | `123456789:ABCdefGHIjklMNOpqrsTUVwxyz` |
-| `DATABASE_URL` | PostgreSQL connection string | `postgresql://user:password@localhost:5432/wordseek` |
-| `NODE_ENV` | Environment mode | `development` or `production` |
-| `REDIS_URI` | Redis connection string | `redis://127.0.0.1:6379` |
-
-## Technologies Used
-- **[grammy](https://grammy.dev/)**: Telegram Bot API framework.
-- **Drizzle ORM**: Simplified database queries and migrations.
-- **PostgreSQL**: Persistent storage for game data and leaderboards.
-- **Redis**: Caching and session management.
-- **Bun.js**: Blazing fast JavaScript runtime and package manager.
-- **Zod**: Schema validation and type safety.
-
-## Try the Bot
-- **[WordSeek I](https://t.me/WordSeekBot)** *(Main bot)*
-- **[WordSeek II](https://t.me/WordSeek2Bot)** *(Use this if the main bot is busy)*
-
-## Community
-- **Join the Official Group**: [Word Guesser Group](https://t.me/wordguesser) - Play the game, discuss strategies, and share feedback.
-- **Support the Developer**: [Binamra Bots Channel](https://t.me/BinamraBots)
-- **Contact the Developer**: Have suggestions or issues? Reach out on Telegram: [@binamralamsal](https://t.me/binamralamsal)
-
-## Contributing
-We welcome contributions to enhance the bot! Here's how you can help:
-
-1. **Fork the repository** on GitHub.
-2. **Create a new branch** for your feature or bugfix:
    ```bash
-   git checkout -b feature/your-feature-name
+   bun run dev
    ```
-3. **Make your changes** and ensure they follow the project's coding standards.
-4. **Test your changes** thoroughly in development mode.
-5. **Commit your changes** with descriptive commit messages:
+
+   For production:
+
    ```bash
-   git commit -m "Add: new feature description"
+   bun run start
    ```
-6. **Push to your fork** and **open a pull request** with a clear description of your changes.
 
-### Development Guidelines
-- Follow the existing code style and structure.
-- Add appropriate error handling for new features.
-- Update documentation for any new commands or features.
-- Test both private chat and group chat functionality.
+## Configuration
 
-## Troubleshooting
+See `.env.example` for the full environment-variable schema. Keep real tokens, database credentials, and Redis credentials in your local environment. Never commit secrets.
 
-### Common Issues
-- **Database connection errors**: Ensure PostgreSQL is running and the `DATABASE_URL` is correct.
-- **Redis connection errors**: Make sure Redis server is running on the specified port.
-- **Bot not responding**: Verify your `BOT_TOKEN` is valid and the bot is not already running elsewhere.
-- **Migration errors**: Ensure you have proper database permissions and the database exists.
+## Development notes
 
-### Getting Help
-If you encounter issues:
-1. Check the [Issues](https://github.com/binamralamsal/WordSeek/issues) page on GitHub.
-2. Join the [Word Guesser Group](https://t.me/wordguesser) for community support.
-3. Contact the developer directly: [@binamralamsal](https://t.me/binamralamsal)
+- Keep game behavior and existing database compatibility intact when making branding changes.
+- Do not rename migration files or database tables solely for cosmetic reasons.
+- Test private chats, group games, daily mode, permissions, and leaderboard filters before deployment.
+- Set the final Telegram bot username and profile artwork through BotFather.
 
 ## License
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
+
+See [LICENSE](LICENSE).
