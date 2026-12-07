@@ -63,7 +63,7 @@ composer.on("message:text", async (ctx) => {
       if (result.data.date !== todayDate) {
         await redis.del(`daily_wordle:${userId}`);
         return ctx.reply(
-          "Your previous game has expired. Please start today's WordSeek with /daily",
+          "Your previous game has expired. Please start today's Infinity WordSeek with /daily",
         );
       }
 
@@ -199,7 +199,7 @@ async function handleDailyWordleGuess(ctx: Context, currentGuess: string) {
 
   if (!dailyWord) {
     return ctx.reply(
-      "Today's WordSeek is not available. Please try again later.",
+      "Today's Infinity WordSeek is not available. Please try again later.",
     );
   }
 
@@ -372,7 +372,7 @@ export function generateWordleShareText(
     return result.join("");
   });
 
-  return `WordSeek ${attemptLine}\n\n${lines.join("\n")}\nTry yourself by using /daily command.`;
+  return `Infinity WordSeek ${attemptLine}\n\n${lines.join("\n")}\nTry yourself by using /daily command.`;
 }
 
 async function handleDailyWordleLoss(
